@@ -1,0 +1,156 @@
+import { Feather, MaterialCommunityIcons } from "@expo/vector-icons";
+import { useNavigation, useRoute } from "@react-navigation/native";
+import React from "react";
+import {
+  FlatList,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
+
+export default function NonMilkingGroupScreen() {
+  const nav = useNavigation<any>();
+  const route = useRoute<any>();
+  const { userId } = route.params;
+
+  const menuItems = [
+    {
+      id: 4,
+      title: "Starter Calf",
+      extrainfo: "0–2 months",
+      icon: "cow",
+      bg: "#DCFCE7",
+    },
+    {
+      id: 5,
+      title: "Starter Calf",
+      extrainfo: "3–6 months",
+      icon: "cow",
+      bg: "#DCFCE7",
+    },
+    {
+      id: 6,
+      title: "Grower Calf",
+      extrainfo: "6–12 months",
+      icon: "cow",
+      bg: "#E0F2FE",
+    },
+    {
+      id: 7,
+      title: "Heifer",
+      extrainfo: "12–24 months",
+      icon: "cow",
+      bg: "#FEF3C7",
+    },
+    {
+      id: 8,
+      title: "Dry Cow",
+      extrainfo: "Far off (−60 to −21 days)",
+      icon: "cow-off",
+      bg: "#FEE2E2",
+    },
+    {
+      id: 9,
+      title: "Dry Cow",
+      extrainfo: "Close up (−21 to 0 days)",
+      icon: "cow-off",
+      bg: "#FEE2E2",
+    },
+    {
+      id: 10,
+      title: "Deleted Animals",
+      extrainfo: "Removed from herd",
+      icon: "delete",
+      bg: "#F3F4F6",
+    },
+  ];
+
+  return (
+    <View style={styles.container}>
+      <FlatList
+        data={menuItems}
+        keyExtractor={(item) => item.id.toString()}
+        showsVerticalScrollIndicator={false}
+        renderItem={({ item }) => (
+          <TouchableOpacity
+            style={styles.card}
+            onPress={() =>
+              nav.navigate("AnimalNumbers", {
+                groupId: item.id,
+                groupTitle: `Group ${item.id} – ${item.title}`,
+                userId,
+              })
+            }
+          >
+            {/* ICON */}
+            <View style={[styles.iconBox, { backgroundColor: item.bg }]}>
+              <MaterialCommunityIcons
+                name={item.icon as any}
+                size={26}
+                color="#1E40AF"
+              />
+            </View>
+
+            {/* TEXT */}
+            <View style={{ flex: 1 }}>
+              <Text style={styles.groupTitle}>
+                Group {item.id} – {item.title}
+              </Text>
+              <Text style={styles.extraInfo}>{item.extrainfo}</Text>
+            </View>
+
+            {/* CHEVRON */}
+            <Feather name="chevron-right" size={24} color="#94A3B8" />
+          </TouchableOpacity>
+        )}
+      />
+    </View>
+  );
+}
+
+/* ================= STYLES ================= */
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: "#F3F4F6",
+    padding: 20,
+    paddingTop: 25,
+  },
+
+  card: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: "#FFFFFF",
+    padding: 18,
+    borderRadius: 16,
+    marginBottom: 12,
+    elevation: 2,
+    shadowColor: "#000",
+    shadowOpacity: 0.05,
+    shadowRadius: 4,
+    shadowOffset: { width: 0, height: 2 },
+  },
+
+  iconBox: {
+    width: 50,
+    height: 50,
+    borderRadius: 25,
+    justifyContent: "center",
+    alignItems: "center",
+    marginRight: 14,
+  },
+
+  groupTitle: {
+    fontSize: 16,
+    fontWeight: "700",
+    color: "#1F2937",
+  },
+
+  extraInfo: {
+    fontSize: 14,
+    color: "#64748B",
+    marginTop: 2,
+  },
+});
